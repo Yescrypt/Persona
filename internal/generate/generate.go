@@ -143,8 +143,8 @@ func extractTokens(p *profile.Profile, opts Options) (words []string, numbers []
 	}
 
 	for _, s := range []string{
-		p.Name, p.Surname, p.FatherName, p.SpouseName, p.PetName,
-		p.City, p.School, p.Workplace, p.FootballClub, p.Motto, p.Brand, p.Color,
+		p.Name, p.Surname, p.SpouseName, p.PetName,
+		p.Workplace, p.FootballClub, p.Motto, p.Brand, p.Color,
 	} {
 		addWord(s)
 	}
@@ -178,10 +178,27 @@ func extractTokens(p *profile.Profile, opts Options) (words []string, numbers []
 			addNum(d[len(d)-4:])
 		}
 	}
-	if p.BirthDay != "" && p.BirthMonth != "" {
-		addNum(pad2(onlyDigits(p.BirthDay)) + pad2(onlyDigits(p.BirthMonth)))
-	}
+	addDatePins(addNum, p.BirthDay, p.BirthMonth, p.BirthYear)
 	return words, numbers
+}
+
+// addDatePins emits the numeric date PINs people most often reuse as 4-, 6-
+// and 8-digit passwords: ddmm/mmdd, ddmmyy/yymmdd, ddmmyyyy/yyyymmdd.
+func addDatePins(add func(string), day, month, year string) {
+	d, m, y := onlyDigits(day), onlyDigits(month), onlyDigits(year)
+	if d == "" || m == "" {
+		return
+	}
+	dd, mm := pad2(d), pad2(m)
+	add(dd + mm)
+	add(mm + dd)
+	if len(y) == 4 {
+		yy := y[2:]
+		add(dd + mm + yy) // 6
+		add(yy + mm + dd) // 6
+		add(dd + mm + y)  // 8
+		add(y + mm + dd)  // 8
+	}
 }
 
 // --- mutations --------------------------------------------------------------

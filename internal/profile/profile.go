@@ -21,7 +21,6 @@ type Profile struct {
 	// A. Person
 	Name        string   `yaml:"name"`
 	Surname     string   `yaml:"surname"`
-	FatherName  string   `yaml:"father_name"`
 	Nicknames   []string `yaml:"nicknames"`
 	BirthDay    string   `yaml:"birth_day"`
 	BirthMonth  string   `yaml:"birth_month"`
@@ -38,8 +37,6 @@ type Profile struct {
 	ImportantDate string  `yaml:"important_date"`
 
 	// C. Place
-	City      string `yaml:"city"`
-	School    string `yaml:"school"`
 	Workplace string `yaml:"workplace"`
 
 	// D. Interests

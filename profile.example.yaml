@@ -4,7 +4,6 @@
 
 name: Ali
 surname: Valiyev
-father_name: Akmal
 nicknames:
   - boss
   - aliboy
@@ -26,8 +25,6 @@ children:
 pet_name: Rex
 important_date: "2021-06-15"
 
-city: Toshkent
-school: IT House
 workplace: Acme
 
 football_club: Paxtakor

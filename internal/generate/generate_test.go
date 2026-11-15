@@ -167,3 +167,18 @@ func TestEmptyProfileNoPanic(t *testing.T) {
 		t.Fatal("expected auto-added common passwords for empty profile")
 	}
 }
+
+func TestDatePins(t *testing.T) {
+	p := &profile.Profile{BirthDay: "4", BirthMonth: "3", BirthYear: "1999"}
+	res := Generate(p, DefaultOptions())
+	set := map[string]bool{}
+	for _, w := range res.Words {
+		set[w] = true
+	}
+	// 4-digit ddmm, 6-digit ddmmyy, 8-digit ddmmyyyy from 04/03/1999.
+	for _, want := range []string{"0403", "040399", "04031999"} {
+		if !set[want] {
+			t.Errorf("expected date PIN %q in output", want)
+		}
+	}
+}

@@ -51,7 +51,6 @@ func defaultQuestions() []question {
 	return []question{
 		{"Ism (first name)", "Ali", func(p *profile.Profile, v string) { p.Name = v }},
 		{"Familiya (surname)", "Valiyev", func(p *profile.Profile, v string) { p.Surname = v }},
-		{"Otasining ismi", "", func(p *profile.Profile, v string) { p.FatherName = v }},
 		{"Taxalluslar (vergul bilan)", "boss,king", func(p *profile.Profile, v string) { p.Nicknames = splitList(v) }},
 		{"Tug'ilgan kun", "14", func(p *profile.Profile, v string) { p.BirthDay = v }},
 		{"Tug'ilgan oy", "03", func(p *profile.Profile, v string) { p.BirthMonth = v }},
@@ -61,8 +60,6 @@ func defaultQuestions() []question {
 		{"Telefon raqam(lar) (vergul bilan)", "998901234567", func(p *profile.Profile, v string) { p.Phones = splitList(v) }},
 		{"Turmush o'rtog'i ismi", "", func(p *profile.Profile, v string) { p.SpouseName = v }},
 		{"Uy hayvoni ismi", "", func(p *profile.Profile, v string) { p.PetName = v }},
-		{"Shahar / mahalla", "Toshkent", func(p *profile.Profile, v string) { p.City = v }},
-		{"Maktab / universitet", "IT House", func(p *profile.Profile, v string) { p.School = v }},
 		{"Ish joyi", "", func(p *profile.Profile, v string) { p.Workplace = v }},
 		{"Sevimli futbol klubi", "Paxtakor", func(p *profile.Profile, v string) { p.FootballClub = v }},
 		{"Sevimli so'z / shior", "", func(p *profile.Profile, v string) { p.Motto = v }},
