@@ -1,4 +1,5 @@
-<img width="1250" height="1010" alt="image" src="https://github.com/user-attachments/assets/4571dbdc-d083-4742-a6c5-3b5ca377a7a1" />
+<img width="1024" height="434" alt="image" src="https://github.com/user-attachments/assets/3cc53820-cfbf-47b9-bf18-20342d9136cb" />
+
 
 # Persona
 
