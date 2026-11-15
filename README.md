@@ -1,3 +1,5 @@
+<img width="1250" height="1010" alt="image" src="https://github.com/user-attachments/assets/4571dbdc-d083-4742-a6c5-3b5ca377a7a1" />
+
 # Persona
 
 **Persona** is a custom wordlist generator — it turns a target's personal
